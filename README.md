@@ -262,7 +262,7 @@ The title is centered and the logo.
 - h1: center an h1 is using  `text-align: center;`
 - img: works with text alignment beacuse the img is inline element.
 
-note: left and riht are "deprecated" and use the logical property `start` and `end`  to support RTL language translation.
+note: left and right are "deprecated" and use the logical property `start` and `end`  to support RTL language translation.
 
 ### font-family and font stack
 The `font-family: serif`  or `sans-serif` `fantasy` `cursive`.
@@ -272,44 +272,43 @@ Specific font can be  `Arial`  BUT it relies on the user pc.
 
 Font stack: a list of fonts to fallback.
 `Jazzier, Garamond, serif` if the the first does not exist.
-NOTE: use quotation mark if theri a space in the name of the font.
+NOTE: use quotation mark if there is a space in the name of the font.
 
 ### Inheritance
-An element inherit the css from the parent.
+An element inherit the css from the parent element.
 
-Approach: at the top use the the `body` selector and ahh th `font-family: sans-serif`. All the page inherit the font.
+Approach: at the top use the the `body` selector and add the `font-family: sans-serif`. All the page inherit the font.
 
 If an child element redefined a color it can override the parent by adding a more specific color.
 
 
-
 ### User agent styles
-The user-agent style are the default style applied by the browser. E.g the strong element are already stylesheet.
+The user agent style are the *default* stylesheet applied by the browser. 
+If some part does not ineherit it can cause by the user agent.
 
-The user-agent style can confuse the inheritance.
+E.g the links element are already stylesheet by the browser itself.
 
-To force inheritance: `color: inherit`
+The user agent style can confuse the inheritance.
+
+To force inheritance: `color: inherit` from the parent, so to force the color of the parent overwrite the defualt user agent.
 
 
 ```
 p {
-    color: green:
+    color: inherit:
 }
 ```
 
-
 ### Font-size
-The `font-size: 1cm`
-
 NOTE: a css pixel is NOT a screen pixel but is has a fixed size and it is defined in the user preference.
 
-The common unit is
- - `px` : it is most easiest unit to use. BUT it is a BAD practise because the user can change the css pixel dimension via the prefeenze.
- - `cm`
- - `in`
- - `rem` is the BEST option. 1rem is based on the `font-size` of the root element (the <html> element). A rem is defined as a scale with respect to font-size of the `<html>` element.
+The common length unit are:
+ - `px`: it is most easiest unit to use. BUT it is a BAD practise because it is a FIXED unit. If the user change the dimension of the font via the preference, the px value remain the same and it does not scale.
+ - `cm`:
+ - `in`:
+ - `rem`: is the BEST option. `1rem` is based on the `font-size` of the root element (the <html> element). A rem is defined as a scale with respect to font-size of the `<html>`: 1rem= you are matching the font size of the html element.
 
-Example
+Example:
 
 ```
 html {
@@ -322,26 +321,29 @@ h1 {
 }
 
 ```
-The `h1` element has the font size equal to 45px.
+The `h1` element has the font size equal to 25px.
 
 Question: what is the default font-size of the html element ?
-The default is 16px. the user can change the default size via the preference.
+**The default font-size of the html is 16px**. 
+The user can change the default size via the preference.
 
 
 NOTE: as FE developer we do not have the control where the page is shown (screen size, different user preferences).
 
-SUGGESTION: do not overwrite the `font-size` o the html element but reason about scaling.
+SUGGESTION: do not overwrite the `font-size` of the html element but reason about scaling.
 
-Change the font-size:XXrem to test the size and choose the best look dimensions.
+Change the `font-size:XXrem` to test the size and choose the best look dimensions.
 
-SUGGETION: start to define the `font-size` on  the body with `1.25rem`
+SUGGETION: start to define the `font-size` on the <body> with `1.25rem`.
 
+Other styles need to adjusted:
+1.`line-height: 1.5` : add space among lines. DO not use a unit and specify a ratio.
 
-Other styles need to sdjust:
-- `line-height: 1.5` : do not use a unit and specify in percentage.
--`margin-block:50px` to add block margin on paragraph or list
+SUGGESTION: addd line-heihg and margin-blick to the body element.
 
-NOTE: the default line-height is 1.4. The value of `1.6` is a goos stragin point
+NOTE: the default line-height is *1.4*. The value of `1.6` is good starting point. Adjust with smaller line-heigh with bigger headings (using `1.1.`).
+
+2. `margin-block: 50px`: add space among paragraph using the margin top and button of the element.
 
 
 ### Inline vs internal stylesheet
@@ -349,43 +351,55 @@ NOTE: the default line-height is 1.4. The value of `1.6` is a goos stragin point
 - avoid inline style `<h1 style="color: green">`
 - avoid `<style>` element in the `head` because it applies only on the page you added.
 
-
 ### Dev tools
-
 
 ## The box mode
 
 "Everything is a BOX"
 
-Example: try to  `p {
+Example: try to 
+```p {
     margin-block:50px;
     background-color: #ff5e0e;
 }
-` and see that it show a box
+```
+notice that every paragraph is a box.
+
+Box is composed by
+ - content
+ - padding
+ - border
+ - margin 
+
+IMPORTANT: the box adapts itself when the screeen is resized. It try to takes as much as space as possible.
+
+SUGGESTION: do not declare a size unless you need it. Stick to the default.
+
+IMPORTANT: the `block-size` is risky because it enforce the heigh of the box. The text break if it is much more of the space available.
 
 ### Content
-
-
-
-- `inline-size: xxpx`: it is a logical property. limits how can be big. (DONT use the `width`)
+- `inline-size:  px`: it is a logical property. limits how can be big. (DONT use the `width`)
 - `block-size: 350px`: limit the upper down (the block) size. (DONT use the `heigh`)
 
 SUGGESTION: use the logical property like the `inline-size` is better of `width`.
-SUGGESTION: BE very carefully the block-size.because fixed higth can cause issue when the text is not correctly
+SUGGESTION: BE very carefully the block-size. Because fixed higth can cause issue when the text is not correctly
 
 
 ### Padding
 *padding*: it is an empty space that has the same color of background around the content.
 
-Use padding to have MORE background colour.
+Use padding to have MORE background colour/background image around the content.
 
-Options:
-- padding-block:  add padding on top and button
-- padding-inline:  add passing on left and right
-- padding-inline-start
-- padding-inline-end
+Options (logical properties)
+- padding: 50px: add passing all around the content.
+- padding-block: add padding on top and button
+- padding-block-start: 
 
-Avoid `padding-left` `padding-right` us the logical version padding-block and inline.
+- padding-inline: add padding on left and right
+- padding-inline-start: add padding on left
+- padding-inline-end: add padding on right
+
+Avoid `padding-left` `padding-right` use the logical version `padding-block` and `padding-inline`.
 
 ### Border
 *borders*
@@ -400,11 +414,14 @@ Add empty space that DOES NOT include the background colour. Is it equal to padd
 
 
 ### box-sizing
-"The default way the dafult box size is wrong".
+"The default way box is size is wrong".
 
-Using the `inline-size: 400px` in the element conta
+The size is applied to the inner content, it does not count the paddin and border.
 
-Css reset: use the rest selector to get all the elements with a box sizing fixed.
+
+*Css reset**: use the start selector to get all the elements and set the box-sizing so that the `inline-size` contain also the padding ang the border.
+
+Visually speaking is better to work with borderbox in the box-sizing.
 
 ```
 * {
@@ -416,7 +433,7 @@ Css reset: use the rest selector to get all the elements with a box sizing fixed
 
 ## Css selector (class and id)
 
-It is an attribute (like href) into tml element.
+It is an attribute (like href) into html element.
 
 - class selector
 
@@ -443,18 +460,18 @@ It is an attribute (like href) into tml element.
 
 Differences
 - classes are reusable in the page
-- id must be unique in a page. it is unique per page.
+- id must be unique in a page. It is unique per page.
 
-Usage
-- use element select
-- use the classes for select specific
-- avoid id selector
+Usage 
+1. use element select
+2. use the classes for select specific
+3. avoid id selector
 
 
 ## Div and span
 
-Thery are no semantics meaning. Thery are used for organizatioal purpose. (like grouping paragraoh with the same style)
-They are used with css classes
+Thery are no semantics meaning. Thery are used for organizatioal purpose  (like grouping paragraph with the same style) but without actuall meaning.
+They are used with css classes.
 
 - <div>  (i.e. division of content) is a block element
 
@@ -500,25 +517,26 @@ a {
 }
 
 a:visited {      // olor to blue after the link is visited
- color:blue;
+  color:blue;
 }
 
 a:hover,           // change color when the the pointer is hovering the link
 a:focus-visible{   // change the color when the link is navigate using the keyboard
- color:purple;
+  color:purple;
 }
 
 a:active{         // change color when the click is hold (is very fast so it can be not seen)
-    color:black;
+  color:black;
 }
 
 ```
 
-IMPORTANT: the order is important. The button wins. The LAST true sudo class is activated.
+IMPORTANT: the order is important. If multiple are true the The LAST true sudo class wins
 
-Order
+Order that must be followed:
 - visited
-- hover, focus-visible
+- hover
+- focus-visible
 - active
 
 
@@ -566,3 +584,97 @@ The score has three parts:
 
 
 Conflicts for specifity can occurs.
+
+## Style lists
+
+```
+ul {
+  list-style: disc | circle | square;
+  list-style-posisiont: inside | outsie; # default is outside. With Inside, if there ismore text the new line is NOT well positionated.
+}
+
+```
+
+"sudo element " is a way to select a part of an element (with ::). E.e.g change the bullet of the list.
+
+```
+li::marker {
+  color: red; 
+}
+
+ul li::marker{
+  content: "emoji"   # add the emoj to each element
+}
+```
+
+
+## Prevent layouts to wide
+
+Create two classes
+
+```
+.wrapper {              # or container
+ inline-size: 1000px;   # prevent conent to bigger that 1000px. BUT having fixed pixels can have issue 
+
+}
+```
+
+use instead `max-inline-size`
+
+ ```
+.wrapper {              
+  max-inline-size: 1000px;   # it allows going smaller thatn 100px, but not higher
+  margin-inline: auto;       # distribute the margin on the left and right side.
+}
+```
+
+NOTE: use the default behaviout (to allos strecth) but limit the max width.
+
+## Two column layouts
+
+
+```
+
+.two-columns-layout {
+    display: grid;    # change how the element behave INISde the element
+    grid-template-columns: 1fr 4fr;
+    gap: 30px;
+}
+```
+
+## navigation (flex)
+
+`display flex`: change the behaviuor of the element inside.
+
+flex: Affect only the direct childer of the elemtn 
+
+```
+header {
+    display: flex;
+    justify-content: space-between;
+    border: 5px dotted red;
+}
+```
+
+
+## more on flexbox
+
+space-evenly: 
+
+## Media query (reponsiveness)
+
+A media query is using a `@' symbol with a name and a media fature
+
+```
+.two-columns-layout {
+    display: grid;
+    gap: 30px;
+
+    @media(width > 600px){           # if > 600 make two columns otherwise use flex with stack
+      grid-template-columns: 1fr 1fr;
+    }
+}
+
+```
+
+mobile-first approach: create basic layut and adjust for bigger layout.
