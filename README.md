@@ -416,7 +416,7 @@ Add empty space that DOES NOT include the background colour. Is it equal to padd
 ### box-sizing
 "The default way box is size is wrong".
 
-The size is applied to the inner content, it does not count the paddin and border.
+The size is applied to the inner content, it does not count the padding and border.
 
 
 *Css reset**: use the start selector to get all the elements and set the box-sizing so that the `inline-size` contain also the padding ang the border.
@@ -628,7 +628,7 @@ use instead `max-inline-size`
 }
 ```
 
-NOTE: use the default behaviout (to allos strecth) but limit the max width.
+NOTE: use the default behaviour (to allow strecth) but limit the max width.
 
 ## Two column layouts
 

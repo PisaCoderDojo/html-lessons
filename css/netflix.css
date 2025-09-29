@@ -1,67 +1,96 @@
-body {
-    font-family: sans-serif;
-    font-size: 1.25rem;
-    line-height: 1.6;
+/* Css reset */
+* {
+  box-sizing: border-box;
 }
 
 h1 {
-    text-align: center;
     font-size: 2rem;
-}
-
-h2 {
-    font-size: 1.5rem;
-    inline-size: none;
-}
-
-a {
-    color: inherit;
-}
-
-a:hover,
-a:focus-visible {
-    color: green;
-}
-
-
-a:active {
-    color: red;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-}
-
-.primary-navigation ul {
-    list-style: none; 
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 20px;
-}
-
-.primary-navigation a {
-    color: black;
-    text-decoration: none;
-    font-weight: bold;
-}
-.primary-navigation a:hover,
-.primary-navigation a:focus-visible {
-    color: green;
+    margin: 0%;
 }
 
 .wrapper{
-  max-inline-size: 1000px;   
-  margin-inline: auto;      
+  display: flex;
+
+ @media(width <= 720px) {
+    flex-direction: column;
+ }
 }
 
-.two-columns-layout {
-    display: grid;
-    gap: 30px;
+.sidebar {
+    border: 2px dashed rgb(26, 187, 53);
+    
+    position: sticky;
+    height: 100dvh;
 
-    @media(width > 600px){
-      grid-template-columns: 1fr 1fr;
+    
+    @media(width > 720px){
+      flex: 1;
+    }
+    
+    @media(width <= 720px) {
+       max-block-size: 50px;
     }
 }
 
+.sidebar > ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.content {
+    border: 2px dashed red;
+    
+    @media(width > 720px){
+      flex: 3;
+    }
+
+    @media(width <= 720px) {
+       flex: auto;
+    }
+}
+
+.search {
+    display: flex;
+    border: 2px dashed black;
+    background-color: lightgray;
+    padding: 10px;
+}
+
+
+.card-container {
+    display: flex; /* using CSS flexbox to display each card at the centre */
+    /* justify-content: center; */
+    align-items: stretch; /* use stretch for equal height of all cards */
+    gap: 1.5625rem; /* add space between each card */
+    flex-wrap: wrap;
+    padding: 1rem; 
+    max-width: 100%; /* Prevent container from exceeding viewport width */
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    width: 15rem;
+    background-color: #fff;
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.4);
+    text-align: center;
+    text-wrap: balance; /* ensures content is evenly distributed across multiple lines for better readability. */
+    overflow: hidden;
+
+    /* transition: 0.5s ease all; */
+
+}
+
+.card-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    margin-bottom: 0.85rem;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    padding: 1rem;
+    color: #3ca69f;
+}
